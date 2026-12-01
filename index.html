@@ -1659,6 +1659,6 @@ function proHome(wq){
  const place=()=>{const on=tb.querySelector('button.on');if(!on){ind.style.opacity=0;return}ind.style.opacity=1;const r=on.getBoundingClientRect(),p=tb.getBoundingClientRect();ind.style.transform=`translateX(${r.left-p.left+r.width/2-32}px)`};
  const _show=show;window.show=show=function(id){_show(id);requestAnimationFrame(place);if(id==='hub'){growBars($('#hub'));$('#hub').querySelectorAll('.hstats b').forEach(countUp)}};
  addEventListener('resize',place);setTimeout(()=>{place();const h=$('#hub');if(h.classList.contains('on')){growBars(h);h.querySelectorAll('.hstats b').forEach(countUp)}},50);
- document.getElementById('t-x').onclick=()=>{home();const b=$('#bx');b.animate([{background:'rgba(42,157,143,.25)'},{background:'transparent'}],{duration:900})};
+ document.getElementById('t-x').onclick=()=>{if(!$('#home').classList.contains('on'))setSubj(CUR);startExam(ALLQ())};
 })();
 </script></body></html>
