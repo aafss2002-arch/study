@@ -551,7 +551,7 @@ body,.app,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 <div class="ht">المواد</div>
 <div class="hs">كل مادة لها جولاتها ونتائجها الخاصة</div>
 <div class="enc">🔒 الموقع مشفّر · يرجى عدم مشاركة الرابط مع أي أشخاص خارج الدورة</div>
-<div class="hstats" id="hstats"></div></div>
+</div>
 <div class="bar"></div>
 <div class="grp-l">موادك</div><div class="hgrid" id="hgrid"></div><div class="live" id="live"></div><div class="hnote">الموقع مشفّر · يرجى عدم مشاركة الرابط مع أي أشخاص خارج الدورة<br>بالتوفيق للجميع · عبدالعزيز العنزي</div>
 </section>
@@ -679,7 +679,7 @@ function hub(){stopTimer();try{history.replaceState(null,'',location.pathname+lo
     b.innerHTML=`<i class="ai ai-${k}">${ICO[k]}</i><div class="sj"><b>${S.t}</b><span>${all.length} سؤال · أتقنت ${m}</span><div class="sp"><div><i style="width:${p}%"></i></div><span>${p}%</span></div></div><em>‹</em>`;
     b.onclick=()=>setSubj(k);g.appendChild(b)});
   let tq=0,tm=0;Object.keys(SUBJ).forEach(k=>{const S=SUBJ[k],all=Object.keys(S.modes).flatMap(m=>ALLD[k][m]);let ok=[];try{ok=JSON.parse(localStorage.getItem(S.pfx+'ok')||'[]')}catch(e){}tq+=all.length;tm+=all.filter(q=>ok.includes(q.k||q.q)).length});
-  $('#hstats').innerHTML=`<div><b>${tq}</b><span>سؤال</span></div><div><b>${Object.keys(SUBJ).length}</b><span>مواد</span></div><div><b class="g">${Math.round(tm/tq*100)}%</b><span>إنجازك</span></div>`;
+  void 0;
   show('hub')}
 function rounds(){const A=ALLQ(),M=new Map(A.map(q=>[key(q),q]));let o=store.get('rorder',null);
   if(!o||o.length!==A.length||o.some(k=>!M.has(k))){o=shuffle(A).map(key);store.set('rorder',o)}
