@@ -546,7 +546,7 @@ body,.app,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 #hub .live{color:#4E6E69;font-weight:700;margin:12px 0 0;font-size:13px}#hub .live i{background:#2A9D8F}
 
 .subj.lk{opacity:.55}.subj.lk .sj b{text-decoration:line-through;text-decoration-color:#C0392B;text-decoration-thickness:2px}
-.subj.lk .sj>span{color:#C0392B!important;font-weight:700}.subj.lk em{color:#C0392B!important}.subj.lk .ai{filter:grayscale(1)}
+.subj.lk em{color:#C0392B!important}.subj.lk .ai{filter:grayscale(1)}
 </style></head><body><div class="app">
 <section class="scr" id="hub">
 <div class="hero hub-hero">
@@ -681,7 +681,7 @@ function hub(){stopTimer();try{history.replaceState(null,'',location.pathname+lo
     const m=all.filter(q=>ok.includes(q.k||q.q)).length,p=Math.round(m/all.length*100);
     const b=document.createElement('button');b.className='subj';
     b.innerHTML=`<i class="ai ai-${k}">${ICO[k]}</i><div class="sj"><b>${S.t}</b><span>${all.length} سؤال · أتقنت ${m}</span><div class="sp"><div><i style="width:${p}%"></i></div><span>${p}%</span></div></div><em>‹</em>`;
-    if(LOCKED.includes(k)){b.classList.add('lk');b.disabled=true;b.querySelector('em').innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';b.querySelector('.sj>span').textContent='انتهى الاختبار'}else b.onclick=()=>setSubj(k);g.appendChild(b)});
+    if(LOCKED.includes(k)){b.classList.add('lk');b.disabled=true;b.querySelector('em').innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';void 0}else b.onclick=()=>setSubj(k);g.appendChild(b)});
   let tq=0,tm=0;Object.keys(SUBJ).forEach(k=>{const S=SUBJ[k],all=Object.keys(S.modes).flatMap(m=>ALLD[k][m]);let ok=[];try{ok=JSON.parse(localStorage.getItem(S.pfx+'ok')||'[]')}catch(e){}tq+=all.length;tm+=all.filter(q=>ok.includes(q.k||q.q)).length});
   void 0;
   show('hub')}
