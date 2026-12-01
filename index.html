@@ -542,6 +542,8 @@ html,body,.app{background:var(--sd)!important}
 .rgrid{flex:1!important;grid-auto-rows:minmax(0,1fr)!important;max-height:560px}
 
 body,.app,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#bx{touch-action:manipulation}
+
+#hub .live{color:#4E6E69;font-weight:700;margin:12px 0 0;font-size:13px}#hub .live i{background:#2A9D8F}
 </style></head><body><div class="app">
 <section class="scr" id="hub">
 <div class="hero hub-hero">
@@ -551,7 +553,7 @@ body,.app,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 <div class="enc">🔒 الموقع مشفّر · يرجى عدم مشاركة الرابط مع أي أشخاص خارج الدورة</div>
 <div class="hstats" id="hstats"></div></div>
 <div class="bar"></div>
-<div class="grp-l">موادك</div><div class="hgrid" id="hgrid"></div><div class="hnote">الموقع مشفّر · يرجى عدم مشاركة الرابط مع أي أشخاص خارج الدورة<br>بالتوفيق للجميع · عبدالعزيز العنزي</div>
+<div class="grp-l">موادك</div><div class="hgrid" id="hgrid"></div><div class="live" id="live"></div><div class="hnote">الموقع مشفّر · يرجى عدم مشاركة الرابط مع أي أشخاص خارج الدورة<br>بالتوفيق للجميع · عبدالعزيز العنزي</div>
 </section>
 <section class="scr" id="home">
 <div class="hero">
@@ -629,7 +631,7 @@ body,.app,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout
  </div>
 </section>
 </div>
-<div id="tail" hidden><div class="live" id="live"></div><div class="foot">بالتوفيق للجميع · عبدالعزيز العنزي</div></div>
+<div id="tail" hidden><div class="foot">بالتوفيق للجميع · عبدالعزيز العنزي</div></div>
 <nav class="tabbar" id="tabbar"><button id="t-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>المواد</button><button id="t-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>المادة</button><button id="t-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الجولات</button><button id="t-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>اختبار</button></nav>
 <div class="fb" id="fb"><div class="fbi"><div class="fbt" id="fbt"></div><div class="fbm" id="fbm"></div><button class="go" id="go">التالي</button></div></div>
 <canvas id="confetti"></canvas><script>
@@ -649,7 +651,7 @@ const SUBJ={
  sig:{t:'سرية الإشارة بالميدان',pfx:'sg_',ic:'🎖',
   modes:{tf:{n:'صح أو خطأ',i:'✓'},sc:{n:'اختر إجابة واحدة',i:'①'},mc:{n:'اختر أكثر من إجابة',i:'☰'}},
   exam:{min:30,parts:[['tf',null,16],['sc',null,12],['mc',null,8]]}}};
-let CUR='ant',D=ALLD.ant,MODES=SUBJ.ant.modes,PFX='hw_';
+let CUR=(()=>{try{const k=localStorage.getItem('lastSubj');return SUBJ[k]?k:'tel'}catch(e){return 'tel'}})(),D=ALLD[CUR],MODES=SUBJ[CUR].modes,PFX=SUBJ[CUR].pfx;
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem(PFX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
 let st={},timer=null;
@@ -665,7 +667,7 @@ function modeBtn(cls,icon,title,desc,count,list,onclick){
 const RS=12;
 const ALLQ=()=>Object.keys(MODES).flatMap(k=>D[k]);
 const exN=()=>SUBJ[CUR].exam.parts.reduce((a,p)=>a+p[2],0);
-function setSubj(k){CUR=k;const S=SUBJ[k];D=ALLD[k];MODES=S.modes;PFX=S.pfx;wrongBank=store.get('wrong',[]);okBank=store.get('ok',[]);
+function setSubj(k){CUR=k;try{localStorage.setItem('lastSubj',k)}catch(e){}const S=SUBJ[k];D=ALLD[k];MODES=S.modes;PFX=S.pfx;wrongBank=store.get('wrong',[]);okBank=store.get('ok',[]);
   $('#ht').textContent=S.t;$('#hico').className='ai ai-'+k;$('#hico').innerHTML=ICO[k];$('#ht').classList.toggle('long',S.t.length>22);$('#htip').textContent=S.tip||'';$('#htip').style.display=S.tip?'block':'none';
   document.title='مراجعة تفاعلية · '+S.t;try{history.replaceState(null,'','#'+k)}catch(e){}home()}
 function hub(){stopTimer();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
