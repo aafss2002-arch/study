@@ -540,6 +540,8 @@ html,body,.app{background:var(--sd)!important}
 #home .best{margin-top:12px!important;background:#fff;border-radius:14px;padding:12px 14px!important;justify-content:space-around}
 #home #secs,#home .duo{margin-top:12px!important}
 .rgrid{flex:1!important;grid-auto-rows:minmax(0,1fr)!important;max-height:560px}
+
+body,.app,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#bx{touch-action:manipulation}
 </style></head><body><div class="app">
 <section class="scr" id="hub">
 <div class="hero hub-hero">
@@ -1646,7 +1648,7 @@ function proHome(wq){
  if(!bx.querySelector('.hold'))bx.insertAdjacentHTML('afterbegin','<span class="hold"></span>');
  const go=bx.onclick;bx.onclick=null;let tmr=null;
  const stop=()=>{clearTimeout(tmr);bx.classList.remove('holding')};
- bx.onpointerdown=e=>{bx.classList.add('holding');tmr=setTimeout(()=>{stop();if(navigator.vibrate)navigator.vibrate(15);go&&go()},800)};
+ bx.onpointerdown=e=>{e.preventDefault();bx.classList.add('holding');tmr=setTimeout(()=>{stop();try{getSelection().removeAllRanges()}catch(e){}if(navigator.vibrate)navigator.vibrate(15);go&&go()},800)};
  bx.onpointerup=bx.onpointerleave=bx.onpointercancel=stop;bx.oncontextmenu=e=>e.preventDefault();
  const sc=$('#secs');if(sc&&!sc.nextElementSibling?.classList?.contains('grp-l')){}
  growBars($('#home'));$('#home').querySelectorAll('.best b').forEach(countUp);
