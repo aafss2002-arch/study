@@ -67,6 +67,9 @@ h1{font:400 clamp(40px,min(10vw,12dvh),70px)/1.15 Lalezar,Cairo,sans-serif;margi
 #nick,#code{width:min(220px,60vw);min-height:44px;border:3px solid var(--ink);border-radius:12px;padding:0 12px;font-size:16px;background:#fff;color:var(--ink);text-align:center}
 .how{font:600 14px/1.5 Cairo;margin:10px 0 0;opacity:.85}
 #onNote{font:700 13px Cairo;color:#9a3412;margin:6px 0 0}
+body[data-step=opts] #menu svg,body[data-step=opts] h1,body[data-step=opts] .sub,body[data-step=opts] .modes,body[data-step=opts] .how{display:none!important}
+#optTitle{display:none;font:400 clamp(28px,6vw,40px)/1.2 Lalezar,Cairo;margin:0}body[data-step=opts] #optTitle{display:block}
+.back{background:#e9e2cf}
 @media(max-width:560px){.modes{grid-template-columns:1fr}.mode{min-height:0}}
 @media(max-height:460px){.how,.sub{display:none}.mode{min-height:0;padding:6px}}
 </style>
@@ -75,6 +78,7 @@ h1{font:400 clamp(40px,min(10vw,12dvh),70px)/1.15 Lalezar,Cairo,sans-serif;margi
     <svg width="120" height="78" viewBox="0 0 120 78" aria-hidden="true" style="display:block;margin:0 auto"><g transform="translate(60 42) rotate(-18)"><rect x="-34" y="-26" width="68" height="12" rx="5" fill="#14170f"/><rect x="-34" y="14" width="68" height="12" rx="5" fill="#14170f"/><rect x="-28" y="-18" width="56" height="36" rx="7" fill="#e63946" stroke="#14170f" stroke-width="4"/><rect x="0" y="-5" width="46" height="10" rx="3" fill="#14170f"/><circle r="12" fill="#ffbe0b" stroke="#14170f" stroke-width="4"/></g><path d="M100 10a40 40 0 0 1 10 30" fill="none" stroke="#14170f" stroke-width="4" stroke-linecap="round"/><path d="M104 38l6 4 3-7" fill="none" stroke="#14170f" stroke-width="4" stroke-linecap="round"/></svg>
     <h1>دبابات دوّارة</h1>
     <p class="sub">دبابتك تدور حول نفسها بدون توقف. اختار اللحظة الصح وأطلق!</p>
+    <h2 id="optTitle"></h2>
     <div class="row"><label for="nick" style="font-weight:800">اسمك:</label><input id="nick" maxlength="14" autocomplete="nickname" placeholder="مثلاً: أبو فهد"></div>
     <div class="modes">
       <button class="mode" id="mOnline"><b>أونلاين</b><small>العب مع ربعك، كل واحد من جواله، برمز غرفة</small><span id="onCount" style="font:800 13px Cairo"></span></button>
@@ -82,18 +86,18 @@ h1{font:400 clamp(40px,min(10vw,12dvh),70px)/1.15 Lalezar,Cairo,sans-serif;margi
       <button class="mode" id="mLocal"><b>نفس الجهاز</b><small>من ٢ إلى ٤ لاعبين، كل واحد له زر</small></button>
     </div>
     <div id="onOpts" class="hidden">
-      <div class="row"><label for="code" style="font-weight:800">رمز الغرفة:</label><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" style="width:110px;letter-spacing:4px"><button id="goOnline" style="background:var(--yel);min-width:110px">ادخل</button><button id="newRoom">غرفة جديدة</button></div>
+      <div class="row"><label for="code" style="font-weight:800">رمز الغرفة:</label><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" style="width:110px;letter-spacing:4px"><button id="goOnline" style="background:var(--yel);min-width:110px">ادخل</button><button id="newRoom">غرفة جديدة</button><button class="back">رجوع</button></div>
       <p class="how" style="margin-top:6px">أعط الرمز لربعك، وكل واحد يدخل نفس الرمز من جهازه.</p>
     </div>
     <p id="onNote" class="hidden"></p>
     <div id="botOpts" class="hidden">
       <div class="row seg" role="group" aria-label="الصعوبة"><span style="font-weight:800">الصعوبة:</span><button data-d="0">سهل</button><button data-d="1">متوسط</button><button data-d="2">صعب</button></div>
       <div class="row seg" role="group" aria-label="عدد الدبابات"><span style="font-weight:800">عدد الخصوم:</span><button data-b="1">١</button><button data-b="2">٢</button><button data-b="3">٣</button></div>
-      <div class="row"><button id="goBots" style="background:var(--yel);min-width:160px">يلا</button></div>
+      <div class="row"><button id="goBots" style="background:var(--yel);min-width:160px">يلا ابدأ</button><button class="back">رجوع</button></div>
     </div>
     <div id="localOpts" class="hidden">
       <div class="row seg" role="group" aria-label="عدد اللاعبين"><span style="font-weight:800">عدد اللاعبين:</span><button data-p="2">٢</button><button data-p="3">٣</button><button data-p="4">٤</button></div>
-      <div class="row"><button id="goLocal" style="background:var(--yel);min-width:160px">يلا</button></div>
+      <div class="row"><button id="goLocal" style="background:var(--yel);min-width:160px">يلا ابدأ</button><button class="back">رجوع</button></div>
     </div>
     <p class="how">لمسة سريعة = طلقة (أقصى شي ٣ طلقات بنفس الوقت). ضغطة مطوّلة = الدبابة تمشي لقدّام وتوقف عن الدوران. الطلقات ترتد من الجدران مرتين، وانتبه لا تصيبك طلقتك! أول واحد يوصل ٥ إصابات يفوز.<br>الكيبورد: المسافة للاعب الأول، وفي وضع نفس الجهاز Enter وA وL لبقية اللاعبين.</p>
   </div>
@@ -149,7 +153,7 @@ const KEYS={Space:0,Enter:1,KeyA:2,KeyL:3};
 addEventListener('keydown',e=>{if(!(e.code in KEYS)||!mode||e.repeat)return;if(document.activeElement&&document.activeElement.tagName=='INPUT')return;e.preventDefault();const tk=mode=='local'?tanks[KEYS[e.code]]:(KEYS[e.code]==0?me:null);down(tk)});
 addEventListener('keyup',e=>{if(!(e.code in KEYS)||!mode)return;const tk=mode=='local'?tanks[KEYS[e.code]]:(KEYS[e.code]==0?me:null);up(tk)});
 addEventListener('blur',()=>{for(const tk of tanks)if(tk.ctrl!='remote')tk.down=false});
-document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(!(e.target.closest&&e.target.closest('.card')))e.preventDefault()},{passive:false});
 
 /* ---------- physics ---------- */
 function hitsWall(x,y,r){if(x<r||y<r||x>WW-r||y>WH-r)return true;for(const w of WALLS){const cx=Math.max(w.x,Math.min(x,w.x+w.w)),cy=Math.max(w.y,Math.min(y,w.y+w.h));if((x-cx)**2+(y-cy)**2<r*r)return true}return false}
@@ -362,13 +366,14 @@ $('snd').onclick=e=>{initAudio();muted=!muted;try{localStorage.setItem('tank-mut
 /* ---------- menu ---------- */
 function show(menu){$('feed').innerHTML='';$('menu').classList.toggle('hidden',!menu);$('hud').classList.toggle('hidden',menu);$('topBtns').classList.toggle('hidden',menu);layoutPads()}
 function seg(sel,attr,val){document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]==String(val))))}
-function pick(m){for(const [id,k] of[['mOnline','online'],['mBots','bots'],['mLocal','local']])$(id).classList.toggle('on',k==m);$('botOpts').classList.toggle('hidden',m!='bots');$('onOpts').classList.toggle('hidden',m!='online');$('localOpts').classList.toggle('hidden',m!='local');$('onNote').classList.add('hidden')}
+function pick(m){document.body.dataset.step=m?'opts':'';$('optTitle').textContent={online:'أونلاين',bots:'ضد الكمبيوتر',local:'نفس الجهاز'}[m]||'';for(const [id,k] of[['mOnline','online'],['mBots','bots'],['mLocal','local']])$(id).classList.toggle('on',k==m);$('botOpts').classList.toggle('hidden',m!='bots');$('onOpts').classList.toggle('hidden',m!='online');$('localOpts').classList.toggle('hidden',m!='local');$('onNote').classList.add('hidden')}
 $('mOnline').onclick=()=>{initAudio();pick('online');let c='';try{c=localStorage.getItem('tank-room')||''}catch(e){}$('code').value=c||String(1000+Math.floor(Math.random()*9000));$('code').focus()};
 const normCode=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').slice(0,4);
 $('code').addEventListener('input',e=>{e.target.value=normCode(e.target.value)});
 $('newRoom').onclick=()=>{$('code').value=String(1000+Math.floor(Math.random()*9000))};
 $('goOnline').onclick=()=>{const c=normCode($('code').value);if(c.length<4){$('onNote').textContent='الرمز لازم يكون ٤ أرقام';$('onNote').classList.remove('hidden');return}try{localStorage.setItem('tank-room',c)}catch(e){}joinOnline(c)};
-$('mBots').onclick=()=>{pick('bots')};$('mLocal').onclick=()=>{pick('local')};
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>pick(null));
+$('mBots').onclick=()=>{pick('bots');$('goBots').focus()};$('mLocal').onclick=()=>{pick('local');$('goLocal').focus()};
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{difficulty=+b.dataset.d;seg('[data-d]','d',difficulty)});
 document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{nBots=+b.dataset.b;seg('[data-b]','b',nBots)});
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{nLocal=+b.dataset.p;seg('[data-p]','p',nLocal)});
