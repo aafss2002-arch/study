@@ -14,15 +14,15 @@
 <meta name="apple-mobile-web-app-title" content="دبابات">
 <meta name="theme-color" content="#0000a8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--blue:#0000a8;--navy:#000070;--w:#fcfcfc;--y:#f8d878;--k:#000}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;position:fixed;inset:0;width:100%;background:var(--blue);color:var(--w);font:700 16px/1.6 "Reem Kufi",Tahoma,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;position:fixed;inset:0;width:100%;background:var(--blue);color:var(--w);font:700 16px/1.6 Tajawal,Tahoma,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #app{position:fixed;top:0;left:0;width:100%;height:100%;overflow:hidden}
 html.rot #app{transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
 #c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;image-rendering:pixelated}
-button,input{font:700 17px "Reem Kufi",Tahoma,sans-serif}
+button,input{font:700 17px Tajawal,Tahoma,sans-serif}
 button{color:var(--w);background:var(--navy);border:3px solid var(--w);border-radius:0;min-height:44px;padding:0 14px;cursor:pointer;box-shadow:4px 4px 0 var(--k)}
 button:hover,button:focus-visible{background:var(--w);color:var(--blue);outline:none}
 button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--k)}
@@ -47,15 +47,17 @@ button[disabled]{opacity:.45;cursor:not-allowed}
 #topBtns button{min-width:44px;padding:0 8px}
 #feed{position:absolute;bottom:10px;inset-inline-start:10px;display:grid;gap:4px;pointer-events:none;font-size:14px}
 #feed div{background:var(--navy);border:2px solid var(--w);padding:0 8px;box-shadow:3px 3px 0 #000}
-#banner{position:absolute;top:30%;inset-inline:0;text-align:center;font:700 clamp(28px,6vw,52px)/1.3 "Reem Kufi",Tahoma;color:var(--y);text-shadow:4px 4px 0 #000;pointer-events:none;animation:blink 1s steps(1) infinite}
-#bar{position:absolute;top:44px;height:30px;display:flex;align-items:center;gap:8px;pointer-events:none;overflow:hidden}
-#pwr{flex:none;font-size:15px;color:#000;background:var(--y);padding:0 8px;border:2px solid #000;line-height:24px}#pwr:empty{display:none}
-#msg{flex:1;min-width:0;text-align:center;font-size:16px;line-height:26px;background:var(--navy);border:2px solid var(--w);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--w)}#msg:empty{visibility:hidden}#msg.big{color:var(--y);animation:blink 1s steps(1) infinite}
+#banner{position:absolute;top:30%;inset-inline:0;text-align:center;font:700 clamp(28px,6vw,52px)/1.3 Tajawal,Tahoma;color:var(--y);text-shadow:4px 4px 0 #000;pointer-events:none;animation:blink 1s steps(1) infinite}
+#bar{position:absolute;top:46px;inset-inline-start:6px;display:flex;flex-direction:column;align-items:stretch;gap:6px;pointer-events:none;overflow:hidden}
+#pwr{flex:none;font-size:15px;font-weight:800;color:#000;background:var(--y);padding:2px 6px;border:2px solid #000;line-height:1.4;text-align:center}#pwr:empty{display:none}
+#msg{min-width:0;text-align:center;font-size:15px;font-weight:800;line-height:1.45;background:var(--navy);border:2px solid var(--w);padding:4px 6px;overflow:hidden;color:var(--w);box-shadow:3px 3px 0 #000}#msg:empty{visibility:hidden}#msg.big{color:var(--y);animation:blink 1s steps(1) infinite}
 #lonely{position:absolute;bottom:14%;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--navy);border:3px solid var(--w);padding:2px 14px;box-shadow:4px 4px 0 #000;pointer-events:none;text-align:center}
-#joy{position:absolute;left:16px;bottom:16px;width:min(150px,23vw);height:min(150px,23vw);border-radius:50%;background:rgba(0,0,0,.35);border:4px solid var(--w);box-shadow:4px 4px 0 #000;touch-action:none}
+#joy{position:absolute;left:12px;bottom:14px;width:min(110px,16vw);height:min(110px,16vw);border-radius:50%;background:rgba(0,0,0,.35);border:4px solid var(--w);box-shadow:4px 4px 0 #000;touch-action:none}
 #joy::before{content:"";position:absolute;inset:18%;border-radius:50%;border:2px dashed rgba(252,252,252,.35)}
 #knob{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:#3c3c3c;border:4px solid var(--w);box-shadow:inset -5px -5px 0 #000,inset 4px 4px 0 #7c7c7c;pointer-events:none}
-#bFire{position:absolute;right:18px;bottom:22px;width:min(118px,18vw);height:min(118px,18vw);min-height:0;border-radius:50%;background:#a81000;border:4px solid var(--w);box-shadow:4px 4px 0 #000,inset -6px -6px 0 #581000,inset 5px 5px 0 #fc7460;font-size:clamp(16px,2.6vw,22px);touch-action:none;padding:0}
+#bMove{position:absolute;left:12px;bottom:14px;width:min(100px,15vw);height:min(100px,15vw);min-height:0;border-radius:50%;background:#0000bc;border:4px solid var(--w);box-shadow:4px 4px 0 #000,inset -6px -6px 0 #000070,inset 5px 5px 0 #3cbcfc;font-size:clamp(15px,2.4vw,20px);touch-action:none;padding:0}
+#bMove.on{background:#3cbcfc;color:#000;transform:translate(3px,3px)}
+#bFire{position:absolute;right:12px;bottom:14px;width:min(100px,15vw);height:min(100px,15vw);min-height:0;border-radius:50%;background:#a81000;border:4px solid var(--w);box-shadow:4px 4px 0 #000,inset -6px -6px 0 #581000,inset 5px 5px 0 #fc7460;font-size:clamp(16px,2.6vw,22px);touch-action:none;padding:0}
 #bFire.on{background:#f83800;transform:translate(3px,3px);box-shadow:1px 1px 0 #000,inset 6px 6px 0 #581000}
 .pgrp{position:absolute;display:flex;gap:6px}.pgrp button{border-radius:50%;width:min(70px,11vw);height:min(70px,11vw);min-height:0;padding:0;font-size:clamp(12px,2vw,16px);border-color:var(--c);background:color-mix(in srgb,var(--c) 35%,transparent);touch-action:none}
 .pad{position:absolute;width:min(124px,19vw);height:min(124px,19vw);border:4px solid var(--c);background:color-mix(in srgb,var(--c) 30%,transparent);color:#fff;font-size:clamp(14px,2.4vw,19px);line-height:1.2;display:grid;place-items:center;touch-action:none;box-shadow:4px 4px 0 #000;text-shadow:2px 2px 0 #000}
@@ -65,26 +67,26 @@ button[disabled]{opacity:.45;cursor:not-allowed}
 <div id="bar" class="hidden"><span id="pwr"></span><span id="msg"></span></div>
 <div id="feed" class="hidden"></div><div id="banner" class="hidden"></div><div id="lonely" class="hidden"></div>
 <div id="pads"></div>
-<div id="ctl" class="hidden"><div id="joy" aria-label="عصا التحكم"><div id="knob"></div></div><button id="bFire" aria-label="اطلق"><span>اطلق</span></button></div>
+<div id="ctl" class="hidden"><div id="joy" class="hidden" aria-label="عصا التحكم"><div id="knob"></div></div><button id="bMove" aria-label="تحرك">تحرك</button><button id="bFire" aria-label="اطلق"><span>اطلق</span></button></div>
 
 <style>
 .ov{position:absolute;inset:0;display:grid;place-items:center;padding:10px;overflow:hidden}
 .card{width:min(660px,100%);max-height:calc(100% - 10px);overflow:auto;background:var(--navy);color:var(--w);border:4px double var(--w);outline:4px solid var(--navy);box-shadow:10px 10px 0 #000;padding:10px 18px 14px;text-align:center}
-#ttl{display:block;margin:0 auto;width:min(560px,96%);image-rendering:pixelated}
+#ttl{margin:0;font:900 clamp(36px,8vw,60px)/1.2 Tajawal,Tahoma,sans-serif;color:var(--y);text-shadow:4px 4px 0 #000}
 .sub{margin:0 0 4px;color:var(--y)}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
 .mode{display:grid;gap:2px;align-content:start;padding:8px;min-height:100px;text-align:center}
 .mode b{font-size:24px;line-height:1.3;color:var(--y)}
 .mode:hover b,.mode:focus-visible b{color:var(--blue)}
-.mode small{font:500 13px/1.45 "Reem Kufi",Tahoma}
+.mode small{font:500 13px/1.45 Tajawal,Tahoma}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;align-items:center}
 .seg button{min-height:40px;padding:0 12px}
 .seg button[aria-pressed=true]{background:var(--y);color:#000}
 #nick,#code{width:min(220px,60vw);min-height:44px;border:3px solid var(--w);border-radius:0;padding:0 12px;font-size:17px;background:#000;color:var(--y);text-align:center;caret-color:var(--y)}
 #nick::placeholder{color:#7c7c7c}
-.how{font:500 13.5px/1.6 "Reem Kufi",Tahoma;margin:8px 0 0}
+.how{font:500 13.5px/1.6 Tajawal,Tahoma;margin:8px 0 0}
 #onNote{color:#fc7460;margin:6px 0 0}
-.gtInfo{font:500 13px/1.6 "Reem Kufi",Tahoma;margin:6px 0 0;color:var(--y)}
+.gtInfo{font:500 13px/1.6 Tajawal,Tahoma;margin:6px 0 0;color:var(--y)}
 .go{background:var(--y);color:#000;min-width:150px}
 #optTitle{display:none;font-size:clamp(26px,5vw,36px);line-height:1.3;margin:0;color:var(--y);text-shadow:3px 3px 0 #000}
 body[data-step=opts] #ttl,body[data-step=opts] .sub,body[data-step=opts] .modes,body[data-step=opts] .how{display:none!important}
@@ -97,7 +99,7 @@ body[data-step=opts] #optTitle{display:block}
 </style>
 <div class="ov" id="menu">
   <div class="card">
-    <canvas id="ttl" width="200" height="44" aria-label="دبابات دوّارة"></canvas>
+    <h1 id="ttl">دبابات دوّارة</h1>
     <p class="sub">فرق، سلاسل نار، وواحد منكم يصير وحش<span class="cur">▌</span></p>
     <h2 id="optTitle"></h2>
     <div class="row"><label for="nick">اسمك:</label><input id="nick" maxlength="14" autocomplete="nickname" placeholder="مثلاً: أبو فهد"></div>
@@ -126,7 +128,7 @@ body[data-step=opts] #optTitle{display:block}
       <p class="gtInfo"></p>
       <div class="row"><button id="goLocal" class="go">يلا ابدأ</button><button class="back">رجوع</button></div>
     </div>
-    <p class="how">عصا التحكم تمشّي الدبابة لأي اتجاه وتوجّه المدفع، وإذا تركتها المدفع يرجع يدور • الزر الأحمر يطلق • ثلاث طرق لعب: كل واحد لحاله، فرق، وطور الوحش<br>
+    <p class="how">الدبابة تدور حول نفسها • زر «تحرك» (أو ضغطة مطوّلة على الشاشة) يمشّيها لقدّام • الزر الأحمر (أو لمسة سريعة) يطلق • الوحش بس يتحكم بعصا لكل الاتجاهات<br>
     <span class="pw">الصندوق يعطيك ٣ ثواني:</span><span class="pw" style="--c:#f83800"><i></i>إطلاق كثيف</span><span class="pw" style="--c:#3cbcfc"><i></i>سرعة</span><span class="pw" style="--c:#00e8d8"><i></i>درع</span><span class="pw" style="--c:#f8b800"><i></i>ألغام</span><span class="pw" style="--c:#b8b8f8"><i></i>اختراق الجدران</span></p>
   </div>
 </div>
@@ -166,8 +168,9 @@ const MAPS=[
 let W=innerWidth,H=innerHeight,S=1,OX=0,OY=0,DPR=1,ROTD=false;
 function resize(){DPR=Math.min(2,devicePixelRatio||1);const coarse=matchMedia('(pointer:coarse)').matches;ROTD=coarse&&innerHeight>innerWidth*1.1;
   document.documentElement.classList.toggle('rot',ROTD);W=ROTD?innerHeight:innerWidth;H=ROTD?innerWidth:innerHeight;app.style.width=W+'px';app.style.height=H+'px';
-  cv.width=W*DPR;cv.height=H*DPR;const top=mode?80:44,side=mode=='local'?Math.min(152,W*.23)+14:mode?Math.min(150,W*.23)+28:0;
-  S=Math.min((W-2*side)/(WW+20),(H-top-10)/(WH+20));OX=(W-WW*S)/2;OY=top+(H-top-WH*S)/2;const bar=$('bar');bar.style.left=Math.round(OX-6)+'px';bar.style.width=Math.round(WW*S+12)+'px';layoutPads()}
+  cv.width=W*DPR;cv.height=H*DPR;const top=42,side=mode=='local'?Math.min(152,W*.23)+14:mode?Math.min(112,W*.17)+14:0;
+  S=Math.min((W-2*side)/(WW+12),(H-top-6)/(WH+12));OX=(W-WW*S)/2;OY=top+(H-top-WH*S)/2;
+  const bar=$('bar'),colW=Math.max(90,OX-14);bar.style.width=colW+'px';bar.style.top=(mode=='local'?top+Math.min(70,W*.11)+12:top+4)+'px';bar.style.maxHeight=Math.max(60,H-(mode=='local'?2*(Math.min(70,W*.11)+12):0)-top-Math.min(100,W*.15)-40)+'px';layoutPads()}
 addEventListener('resize',()=>setTimeout(resize,60));
 
 /* ---------- state ---------- */
@@ -283,7 +286,7 @@ function update(dt){
     if(tk.pw=='multi'){tk.autoT=(tk.autoT||0)-dt;if(tk.autoT<=0){tk.autoT=.13;shoot(tk,tk.a+(Math.random()-.5)*.12);tk.recoil=1;sfx('fire',.6)}}
     const spd=SPD*(tk.pw=='speed'?1.9:1)*(tk.mon?.75:1),rot=ROT*(tk.pw=='speed'?1.3:1)*(tk.mon?.75:1);
     const j=tk.joy,jm=j?Math.hypot(j.x,j.y):0;
-    if(jm>.18){const ja=Math.atan2(j.y,j.x),df=Math.atan2(Math.sin(ja-tk.a),Math.cos(ja-tk.a));tk.a+=Math.sign(df)*Math.min(Math.abs(df),12*dt);
+    if(jm>.18&&tk.mon){const ja=Math.atan2(j.y,j.x),df=Math.atan2(Math.sin(ja-tk.a),Math.cos(ja-tk.a));tk.a+=Math.sign(df)*Math.min(Math.abs(df),12*dt);
       const m=Math.min(1,jm);tk.x+=Math.cos(ja)*spd*m*dt;tk.y+=Math.sin(ja)*spd*m*dt;pushOut(tk);tk.drive=true;track(tk)}
     else{tk.drive=tk.down&&performance.now()-tk.t0>=190;
       if(tk.drive){tk.x+=Math.cos(tk.a)*spd*dt;tk.y+=Math.sin(tk.a)*spd*dt;pushOut(tk);track(tk)}else tk.a+=rot*dt}
@@ -330,7 +333,7 @@ function boom(x,y,ci,big){shake=big?18:10;sfx(big?'mboom':'boom');const k=big?2.
 function puff(x,y,n,c){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=20+Math.random()*60;fx.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.35,L:.35,r:2+Math.random()*3,c})}}
 function banner(s){msgSticky=s||'';if(s)say(esc(s),0,true);else say('',1)}
 function banner2(s){if(ending)return;say(esc(s),2400,true)}
-function hud(){const list=[...tanks].sort((a,b)=>b.score-a.score);let pre='';
+function hud(){ctlUI();const list=[...tanks].sort((a,b)=>b.score-a.score);let pre='';
   if(mode=='online')pre+=`<div class="sc" style="--c:#fcfcfc"><span>الغرفة ${ar(roomCode)}</span></div>`;
   if(GT=='team'){const sc=[0,0];for(const tk of tanks)sc[tk.team]+=tk.score;pre+=[0,1].map(i=>{const mem=tanks.filter(t=>t.team===i).map(t=>t===me?'أنت':t.name).join(' + ');return `<div class="sc" style="--c:${COLORS[TEAMC[i]]}"><i></i><span>${TEAMN[i]}: ${esc(mem)}</span><b>${ar(sc[i])}/${ar(WIN_TEAM)}</b></div>`}).join('')}
   if(GT=='mon')pre+=`<div class="sc" style="--c:#f878f8" id="rdPill"><span>${RD.ph=='play'?'الجولة '+ar(RD.n)+'/'+ar(RD.total)+' • '+ar(Math.max(0,Math.ceil(RD.t)))+'ث':'استعداد…'}</span></div>`;
@@ -412,14 +415,17 @@ function drawMenuBg(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.imageSmoothingEnable
   for(let i=0;i<40;i++){const x=(i*97+t*20*((i%3)+1))%W,y=(i*53)%H;ctx.fillStyle=i%4?'#3cbcfc':'#fcfcfc';ctx.fillRect(x|0,y|0,3,3)}scan()}
 
 /* ---------- controls: joystick + round fire button, local pads ---------- */
-function layoutPads(){const p=$('pads');$('ctl').classList.toggle('hidden',!(mode&&mode!='local'));if(mode!='local'){p.innerHTML='';return}
-  const pos=['left:8px;bottom:8px','right:8px;bottom:8px','left:8px;top:84px','right:8px;top:84px'];
+function ctlUI(){const monMe=!!(me&&me.mon);$('joy').classList.toggle('hidden',!monMe);$('bMove').classList.toggle('hidden',monMe);if(!monMe&&me)me.joy=null}
+function layoutPads(){const p=$('pads');$('ctl').classList.toggle('hidden',!(mode&&mode!='local'));ctlUI();if(mode!='local'){p.innerHTML='';return}
+  const pos=['left:8px;bottom:8px','right:8px;bottom:8px','left:8px;top:44px','right:8px;top:44px'];
   if(!p.children.length){p.innerHTML=tanks.filter(tk=>tk.ctrl=='local').map((tk,i)=>`<div class="pgrp" style="--c:${COLORS[colorOf(tk)]};${pos[i]}"><button data-i="${tanks.indexOf(tk)}" data-k="m" aria-label="تحرك ${esc(tk.name)}">تحرك</button><button data-i="${tanks.indexOf(tk)}" data-k="f" aria-label="اطلق ${esc(tk.name)}">اطلق ${ar(i+1)}</button></div>`).join('');
     p.querySelectorAll('button').forEach(b=>{const tk=tanks[+b.dataset.i],mv=b.dataset.k=='m';
       b.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();b.setPointerCapture?.(e.pointerId);if(mv)driveOn(tk);else fire(tk)});
       if(mv){b.addEventListener('pointerup',()=>driveOff(tk));b.addEventListener('pointercancel',()=>driveOff(tk))}})}}
 function driveOn(tk){if(!tk||over)return;tk.down=true;tk.t0=performance.now()-400}
 function driveOff(tk){if(!tk)return;tk.down=false;tk.drive=false}
+{const bm=$('bMove');bm.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();bm.setPointerCapture?.(e.pointerId);bm.classList.add('on');driveOn(me)});
+  for(const ev of['pointerup','pointercancel'])bm.addEventListener(ev,e=>{e.stopPropagation();bm.classList.remove('on');driveOff(me)})}
 {const joy=$('joy'),knob=$('knob'),bf=$('bFire');let jp=null;
   function setJoy(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;if(ROTD){const t2=dx;dx=dy;dy=-t2}
     const rad=r.width/2*.75;let x=dx/rad,y=dy/rad;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}if(me)me.joy={x,y};const k=joy.offsetWidth/2*.55;knob.style.transform=`translate(${x*k}px,${y*k}px)`}
@@ -548,13 +554,13 @@ $('snd').onclick=e=>{initAudio();muted=!muted;try{localStorage.setItem('tank-mut
 
 /* ---------- pixel title + chiptune ---------- */
 function pixelText(c,txt,size,fill,shadow){const x=c.getContext('2d'),w=c.width,hh=c.height;const tmp=document.createElement('canvas');tmp.width=w;tmp.height=hh;const t2=tmp.getContext('2d');
-  t2.font=`700 ${size}px "Reem Kufi",Tahoma,sans-serif`;t2.textAlign='center';t2.textBaseline='middle';t2.direction='rtl';t2.fillStyle='#fff';t2.fillText(txt,w/2,hh/2+1);
+  t2.font=`700 ${size}px Tajawal,Tahoma,sans-serif`;t2.textAlign='center';t2.textBaseline='middle';t2.direction='rtl';t2.fillStyle='#fff';t2.fillText(txt,w/2,hh/2+1);
   const id=t2.getImageData(0,0,w,hh),d=id.data;for(let i=0;i<d.length;i+=4){const on=d[i+3]>110;d[i]=d[i+1]=d[i+2]=255;d[i+3]=on?255:0}t2.putImageData(id,0,0);
   const col=(cc)=>{const k=document.createElement('canvas');k.width=w;k.height=hh;const kx=k.getContext('2d');kx.drawImage(tmp,0,0);kx.globalCompositeOperation='source-in';kx.fillStyle=cc;kx.fillRect(0,0,w,hh);return k};
   x.imageSmoothingEnabled=false;x.drawImage(col(shadow),2,2);x.drawImage(col(fill),0,0)}
-function drawTitle(){const c=$('ttl'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);pixelText(c,'دبابات دوّارة',23,'#f8d878','#000000');
+function drawTitle(){return;const c=$('ttl'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);pixelText(c,'دبابات دوّارة',23,'#f8d878','#000000');
   x.imageSmoothingEnabled=false;x.drawImage(tankSpr[0][0],2,15);x.save();x.translate(c.width-2,15);x.scale(-1,1);x.drawImage(tankSpr[1][0],0,0);x.restore()}
-drawTitle();if(document.fonts&&document.fonts.load)document.fonts.load('700 23px "Reem Kufi"').then(drawTitle).catch(()=>{});
+drawTitle();if(document.fonts&&document.fonts.load)document.fonts.load('700 23px Tajawal').then(drawTitle).catch(()=>{});
 const NOTE=n=>440*2**((n-69)/12);
 const MEL=[62,63,66,null,67,69,70,69,67,66,63,null,62,null,null,null,69,70,72,74,72,70,69,67,66,67,69,null,66,63,62,null];
 const BAS=[38,null,50,null,45,null,57,null,43,null,55,null,38,null,45,null];
