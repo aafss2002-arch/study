@@ -334,7 +334,7 @@ function update(dt){
   boxes=boxes.filter(b=>!b.gone);
   for(const m of mines){m.arm-=dt;m.life-=dt;if(m.life<=0)m.dead=true}mines=mines.filter(m=>!m.dead);
   for(const b of bullets){stepBullet(b,dt);if(b.dead)continue;const ob=byId(b.owner);
-    for(const tk of tanks){if(!tk.alive||b.dead)continue;if(b.owner===tk.id&&(b.safe||b.fb||b.hm||b.n==0&&b.age<.15))continue;if(allies(ob,tk))continue;
+    for(const tk of tanks){if(!tk.alive||b.dead)continue;if(b.owner===tk.id)continue;if(allies(ob,tk))continue;
       if(Math.hypot(b.x-tk.x,b.y-tk.y)<tR(tk)+(b.r||BR)){b.dead=true;if(b.hm)boom(b.x,b.y,3,false);if(tk.shield>0){puff(b.x,b.y,6,'#a4e4fc');continue}
         if(tk.ctrl=='remote'){puff(b.x,b.y,4,'#fcfcfc');if(b.local&&b.owner===me.id&&mode=='online'){hitClaims.push([tk.id,b.id,b.hm?3:1]);if(hitClaims.length>8)hitClaims.shift()}continue}
         if(!b.local)doneClaims.add(b.owner+':'+b.id);
