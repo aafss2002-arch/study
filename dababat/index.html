@@ -155,7 +155,7 @@ body:not([data-step=opts]) #nickRow{display:none}
 #lbList .pos{font:900 18px Tajawal,Tahoma;text-align:center}#lbList li.p1 .pos{color:#f8b800}#lbList li.p2 .pos{color:#d8d8d8}#lbList li.p3 .pos{color:#e0884c}
 #lbList .nm{display:grid;line-height:1.3;min-width:0}#lbList .nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lbList .nm small{font:500 12px Tajawal,Tahoma;opacity:.85}
 #lbList .pt{text-align:center;line-height:1.15}#lbList .pt b{color:var(--y);font-size:17px;display:block}#lbList .pt small{font:500 11px Tajawal,Tahoma}
-#lbList .ins{width:22px;height:29px}#resB button{min-height:44px}
+#lbList .ins{width:22px;height:29px}#lbSt{margin:0;font:700 17px/1.4 Tajawal,Tahoma}#lbSt b{color:#b8f818;font-size:22px}#resB button{min-height:44px}
 
 body[data-step=opts] #optTitle{display:block}
 .pw{display:inline-flex;gap:5px;align-items:center;border:2px solid var(--w);padding:0 6px;margin:2px;font-size:12.5px}
@@ -228,7 +228,7 @@ html.rot .modes{grid-template-columns:repeat(3,minmax(0,1fr))}html.rot .mBot{gri
   </div></div>
 <div class="ov hidden" id="lbOv"><div class="card">
     <h2 class="lt">ترتيب اللاعبين</h2>
-    <p id="lbSt" class="xpt"></p>
+    <div class="row" style="margin-top:2px"><p id="lbSt"></p><button id="lbMe" class="hidden" style="min-height:36px">وين أنا؟</button></div>
     <div class="row hidden" id="lbNameRow"><label for="lbNick">اكتب اسمك عشان تدخل الترتيب:</label><input id="lbNick" maxlength="14" autocomplete="nickname" placeholder="مثلاً: أبو فهد"><button id="lbSave" class="go" style="min-width:90px">دخول</button></div>
     <ol id="lbList"></ol>
     <p class="xpt" style="opacity:.8">الترتيب حسب نقاط الخبرة • تتحدّث بعد كل مباراة أونلاين أو ضد الكمبيوتر</p>
@@ -992,9 +992,9 @@ function lbPush(){if(!window.mqtt||!nick)return;const msg=lbMine();(window.__BRO
 function lbAdd(pid,s){if(!PIDRE.test(pid)||!s||typeof s.n!=='string'||!s.n.trim())return;lbRows.set(pid,{n:s.n.trim().slice(0,14),x:Math.max(0,Math.min(500000,Math.floor(+s.x||0))),k:Math.max(0,Math.min(1e6,+s.k|0)),w:Math.max(0,Math.min(1e6,+s.w|0))});lbDirty=true}
 function lbRender(){lbDirty=false;if(nick)lbAdd(PID,JSON.parse(lbMine()));const rows=[...lbRows.entries()].sort((a,b)=>b[1].x-a[1].x||b[1].w-a[1].w);const myI=rows.findIndex(r=>r[0]===PID);
   const li=([pid,r],i)=>{const rk=rankOf(r.x);return `<li class="${pid===PID?'me ':''}${i<3?'p'+(i+1):''}"><span class="pos">${ar(i+1)}</span>${badge(rk)}<span class="nm"><b>${esc(r.n)}${pid===PID?' (أنت)':''}</b><small>${RANKS[rk][0]} • ${ar(r.k)} ذبحة • ${ar(r.w)} فوز</small></span><span class="pt"><b>${ar(r.x)}</b><small>نقطة</small></span></li>`};
-  let html=rows.slice(0,50).map(li).join('');if(myI>=50)html+='<li class="gap">⋮</li>'+li(rows[myI],myI);
+  const html=rows.slice(0,1000).map(li).join('');
   $('lbList').innerHTML=html||'<li class="gap">ما فيه أحد في الترتيب للحين. العب مباراة وكن أول واحد!</li>';
-  $('lbSt').textContent=(lbC?'':'جاري التحميل… ')+ar(rows.length)+' لاعب في الترتيب'+(myI>=0?' • ترتيبك: '+ar(myI+1):'')}
+  $('lbSt').innerHTML=(myI>=0?'ترتيبك: <b>'+ar(myI+1)+'</b> من '+ar(rows.length)+' لاعب':ar(rows.length)+' لاعب في الترتيب')+(lbC?'':' • جاري التحميل…');$('lbMe').classList.toggle('hidden',myI<0)}
 async function lbShow(){initAudio();$('menu').classList.add('hidden');$('lbOv').classList.remove('hidden');$('lbBack').focus({preventScroll:true});lbOpen=true;lbRows=new Map();
   $('lbNameRow').classList.toggle('hidden',!!nick);$('lbList').innerHTML='';
   if(!window.mqtt){$('lbSt').textContent='الترتيب العام يشتغل في تطبيق الجوال ورابط اللعبة';return}
@@ -1004,7 +1004,7 @@ async function lbShow(){initAudio();$('menu').classList.add('hidden');$('lbOv').
   lbC=c;c.on('message',(topic,msg)=>{if(!topic.startsWith(LBT)||msg.length>400)return;let s;try{s=JSON.parse(msg.toString())}catch(e){return}lbAdd(topic.slice(LBT.length),s)});
   c.subscribe(LBT+'+');if(nick)c.publish(LBT+PID,lbMine(),{qos:1,retain:true});lbRender();clearInterval(lbTimer);lbTimer=setInterval(()=>{if(lbDirty)lbRender()},400)}
 function lbHide(){lbOpen=false;clearInterval(lbTimer);if(lbC){try{lbC.end(true)}catch(e){}lbC=null}$('lbOv').classList.add('hidden');$('menu').classList.remove('hidden')}
-$('lbBtn').onclick=lbShow;
+$('lbBtn').onclick=lbShow;$('lbMe').onclick=()=>{const m=document.querySelector('#lbList li.me');if(m)m.scrollIntoView({block:'center',behavior:'smooth'})};
 setTimeout(lbPush,2500);{let nT=0;$('nick').addEventListener('input',()=>{clearTimeout(nT);nT=setTimeout(lbPush,2500)})}$('lbBack').onclick=lbHide;
 $('lbSave').onclick=()=>{const v=$('lbNick').value.trim().slice(0,14);if(!v){$('lbNick').focus();return}nick=v;$('nick').value=v;try{localStorage.setItem('tank-nick',v)}catch(e){}$('lbNameRow').classList.add('hidden');if(lbC)lbC.publish(LBT+PID,lbMine(),{qos:1,retain:true});lbPush();lbRender()};
 msLoad();msUI();pnUI();
