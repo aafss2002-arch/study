@@ -171,7 +171,7 @@ html.rot .modes{grid-template-columns:repeat(3,minmax(0,1fr))}html.rot .mBot{gri
     <div class="mHead"><div><h1 id="ttl">دبدبة</h1><p class="sub">الدبابة تلف لحالها، وأنت عليك التوقيت<span class="cur">▌</span></p></div>
     <button id="rankBtn" class="rankBox" aria-label="رتبتي"></button></div>
     <h2 id="optTitle"></h2>
-    <div class="row" id="nickRow"><label for="nick">اسمك:</label><input id="nick" maxlength="14" autocomplete="nickname" placeholder="مثلاً: أبو فهد"></div>
+    <div class="row" id="nickRow"><label for="nick">النك نيم:</label><input id="nick" maxlength="14" autocomplete="nickname" placeholder="مثلاً: الصقر" aria-describedby="nickHint"><small id="nickHint" style="flex-basis:100%;color:#a4e4fc;font:500 12.5px Tajawal,Tahoma">لا تكتب اسمك الحقيقي، يطلع للكل في الترتيب</small></div>
     <div class="mMain">
       <button id="playNow" class="playNow"><b>العب الحين</b><small id="pnSub"></small></button>
       <div class="modes">
@@ -229,7 +229,7 @@ html.rot .modes{grid-template-columns:repeat(3,minmax(0,1fr))}html.rot .mBot{gri
 <div class="ov hidden" id="lbOv"><div class="card">
     <h2 class="lt">ترتيب اللاعبين</h2>
     <div class="row" style="margin-top:2px"><p id="lbSt"></p><button id="lbMe" class="hidden" style="min-height:36px">وين أنا؟</button></div>
-    <div class="row hidden" id="lbNameRow"><label for="lbNick">اكتب اسمك عشان تدخل الترتيب:</label><input id="lbNick" maxlength="14" autocomplete="nickname" placeholder="مثلاً: أبو فهد"><button id="lbSave" class="go" style="min-width:90px">دخول</button></div>
+    <div class="row hidden" id="lbNameRow"><label for="lbNick">اكتب نك نيم عشان تدخل الترتيب (لا تكتب اسمك الحقيقي):</label><input id="lbNick" maxlength="14" autocomplete="nickname" placeholder="مثلاً: الصقر"><button id="lbSave" class="go" style="min-width:90px">دخول</button></div>
     <ol id="lbList"></ol>
     <p class="xpt" style="opacity:.8">الترتيب حسب نقاط الخبرة • تتحدّث بعد كل مباراة أونلاين أو ضد الكمبيوتر</p>
     <div class="row"><button id="lbBack" class="go">رجوع</button></div>
