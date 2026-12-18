@@ -175,7 +175,7 @@ html.rot .modes{grid-template-columns:repeat(3,minmax(0,1fr))}html.rot .mBot{gri
     <div class="mMain">
       <button id="playNow" class="playNow"><b>العب الحين</b><small id="pnSub"></small></button>
       <div class="modes">
-        <button class="mode" id="mOnline"><b>أونلاين</b><small>مع ربعك برمز غرفة</small></button>
+        <button class="mode" id="mOnline"><b>أونلاين</b><small>مع أخوياك برمز غرفة</small></button>
         <button class="mode" id="mBots"><b>ضد الكمبيوتر</b><small>اختر الصعوبة والطور</small></button>
         <button class="mode" id="mLocal"><b>نفس الجهاز</b><small>٢ إلى ٤ على جوال واحد</small></button>
       </div>
@@ -236,7 +236,7 @@ html.rot .modes{grid-template-columns:repeat(3,minmax(0,1fr))}html.rot .mBot{gri
   </div></div>
 <div class="ov hidden" id="tutDone"><div class="card">
     <h2 class="lt">ممتاز! أنت جاهز</h2>
-    <p class="xpt">عرفت الأساس: توقيت الإطلاق، الحركة، والصناديق. الحين جرّبها ضد الكمبيوتر أو مع ربعك</p>
+    <p class="xpt">عرفت الأساس: توقيت الإطلاق، الحركة، والصناديق. الحين جرّبها ضد الكمبيوتر أو مع أخوياك</p>
     <p id="tdX" style="color:#b8f818;font-weight:800;margin:4px 0"></p>
     <div class="row"><button id="tdPlay" class="go">العب ضد الكمبيوتر</button><button id="tdMenu">القائمة</button></div>
   </div></div>
@@ -254,7 +254,7 @@ html.rot .modes{grid-template-columns:repeat(3,minmax(0,1fr))}html.rot .mBot{gri
     </ul>
     <h3>اللي ينفتح لك مع الترقية</h3>
     <ul class="xpr" id="rkUnl"></ul>
-    <p class="xpt">رتبتك تظهر لربعك في غرفة الانتظار وجنب اسمك وقت اللعب</p>
+    <p class="xpt">رتبتك تظهر لأخوياك في غرفة الانتظار وجنب اسمك وقت اللعب</p>
     <div class="row"><button id="rkBack" class="go">رجوع</button></div>
   </div></div>
 </div>
@@ -455,7 +455,7 @@ function xpLine(){const r=rankOf(XP),nx=RANKS[r+1];const pct=nx?Math.min(100,(XP
 function rankUI(){const x=xpLine();$('rankBtn').innerHTML=`${badge(x.r,true)}<span class="rn"><small>رتبتك</small><b>${RANKS[x.r][0]}</b>${x.bar}<small>${x.txt}</small></span>`}
 function rankPanel(){const x=xpLine();$('rkNow').innerHTML=`<div class="rankBox" style="box-shadow:none;border:3px solid var(--y);justify-content:center">${badge(x.r,true)}<span class="rn"><b>${RANKS[x.r][0]}</b>${x.bar}<small>${x.txt}</small></span></div>`;
   $('rkList').innerHTML=RANKS.map((k,i)=>`<li class="${i===x.r?'now':i>x.r?'lock':''}">${badge(i)}<span>${k[0]}</span><small>${i?'من '+ar(k[1])+' خبرة':'البداية'}</small></li>`).join('');
-  $('rkUnl').innerHTML=DECO.map(d=>`<li>${x.r>=d[0]?'✓':'×'} <b>${RANKS[d[0]][0]}</b>: ${d[1]}</li>`).join('')+'<li>كل الرتب: اسم رتبتك وشارتها تطلع لربعك</li>'}
+  $('rkUnl').innerHTML=DECO.map(d=>`<li>${x.r>=d[0]?'✓':'×'} <b>${RANKS[d[0]][0]}</b>: ${d[1]}</li>`).join('')+'<li>كل الرتب: اسم رتبتك وشارتها تطلع لأخوياك</li>'}
 /* ---------- quick messages ---------- */
 function sendQM(i){if(!mode||mode=='local'||!me||!QM[i]||performance.now()-qmLast<1200)return;qmLast=performance.now();qmSeq++;qmMine=[qmSeq,i];chat(me,QM[i]);$('qmenu').classList.add('hidden');
   if(mode=='bots'&&Math.random()<.45){const bs=tanks.filter(t=>t.ctrl=='bot');const b=bs[Math.floor(Math.random()*bs.length)];if(b)setTimeout(()=>{if(mode=='bots')chat(b,QM[[0,1,2,4][Math.floor(Math.random()*4)]])},900+Math.random()*900)}}
@@ -472,7 +472,7 @@ let lobT=0;function lobbyUI(){if(mode!='online'||PH!='lobby')return;$('lCode').t
   document.querySelectorAll('[data-lg]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.lg===GT));b.disabled=!isHost});
   $('lInfo').textContent=GTINFO[GT]||'';
   const n=tanks.length,hostT=[...tanks].sort((a,b)=>a.id<b.id?-1:1)[0];
-  $('lNote').textContent=n<2?'أنت لحالك… أعط ربعك الرمز '+ar(roomCode)+' عشان يدخلون':(isHost?'أنت المضيف، تقدر تغيّر نوع اللعب • ':'نوع اللعب يحدده المضيف: '+(hostT?hostT.name:'')+' • ')+'اللعب يبدأ لما الكل يضغط «جاهز»'}
+  $('lNote').textContent=n<2?'أنت لحالك… أعط أخوياك الرمز '+ar(roomCode)+' عشان يدخلون':(isHost?'أنت المضيف، تقدر تغيّر نوع اللعب • ':'نوع اللعب يحدده المضيف: '+(hostT?hostT.name:'')+' • ')+'اللعب يبدأ لما الكل يضغط «جاهز»'}
 /* ---------- last tank standing / king of the hill ---------- */
 function zoneRect(){const k=LM.ph=='play'?Math.min(1,Math.max(0,(LM.el-ZWAIT)/ZSHR)):0,cx=WW/2+(LM.cx-WW/2)*k,cy=WH/2+(LM.cy-WH/2)*k,hw=WW/2+20+(ZMIN[0]/2-WW/2-20)*k,hh=WH/2+20+(ZMIN[1]/2-WH/2-20)*k;return{x0:cx-hw,x1:cx+hw,y0:cy-hh,y1:cy+hh}}
 function lmsStart(){bullets=bullets.filter(b=>!b.local);mines=[];for(const tk of tanks)if(tk.ctrl!='remote'){respawn(tk,true);tk.outT=0}if(mode!='online')resetCrates();sfx('go');banner2('الجولة '+ar(LM.n)+' — آخر دبابة تبقى تفوز');hud()}
@@ -590,7 +590,7 @@ function kill(tk,by){
 let msgUntil=0,msgSticky='',msgPri=0;function say(html,ms,big,kind){if(!kind&&msgPri&&performance.now()<msgUntil)return;const m=$('msg');m.innerHTML=html;m.classList.toggle('big',!!big);m.classList.toggle('kill',kind=='kill');m.classList.toggle('dead',kind=='dead');msgPri=kind?1:0;msgUntil=ms?performance.now()+ms:Infinity}
 function flash(c){flashT=.35;flashC=c}
 function feedTxt(html){if(!ending)say(html,3000);hud()}
-function msgTick(){if(me&&!me.alive&&mode!='local'&&!ending&&PH=='play'&&!(GT=='mon'&&me.mon)&&performance.now()>=msgUntil){say(GT=='lms'?'تتفرج… ترجع الجولة الجاية':'ترجع بعد '+ar(Math.max(1,Math.ceil(me.resp)))+'…',300,false,'dead');return}if(performance.now()<msgUntil)return;if(msgSticky){say(esc(msgSticky),0,true);return}if(mode=='online'&&tanks.length<2&&PH=='play')say('أنت لحالك… أعط ربعك رمز الغرفة '+ar(roomCode)+' عشان يدخلون',0);else say('',1)}
+function msgTick(){if(me&&!me.alive&&mode!='local'&&!ending&&PH=='play'&&!(GT=='mon'&&me.mon)&&performance.now()>=msgUntil){say(GT=='lms'?'تتفرج… ترجع الجولة الجاية':'ترجع بعد '+ar(Math.max(1,Math.ceil(me.resp)))+'…',300,false,'dead');return}if(performance.now()<msgUntil)return;if(msgSticky){say(esc(msgSticky),0,true);return}if(mode=='online'&&tanks.length<2&&PH=='play')say('أنت لحالك… أعط أخوياك رمز الغرفة '+ar(roomCode)+' عشان يدخلون',0);else say('',1)}
 const nameSpan=tk=>`<span style="color:${COLORS[colorOf(tk)%8]}">${esc(tk.name)}${tk.mon?' (الوحش)':''}</span>`;
 function feed(a,b,z){feedTxt(a?`${nameSpan(a)} أصاب ${nameSpan(b)}`:z?`المنطقة أكلت ${nameSpan(b)}`:`${nameSpan(b)} انفجر`)}
 function boom(x,y,ci,big){shake=big?18:10;sfx(big?'mboom':'boom');const k=big?2.2:1;
@@ -765,7 +765,7 @@ async function joinOnline(code){
   if(others.length>=MAXP){note.textContent='الغرفة مليانة ('+ar(MAXP)+' لاعبين). جرّب غرفة ثانية';try{r.leave&&r.leave()}catch(e){}return}
   room=r;roomCode=code;note.classList.add('hidden');startOnline()}
 function startOnline(){
-  $('lonely').textContent='أنت لحالك… أعط ربعك رمز الغرفة '+ar(roomCode)+' عشان يدخلون';
+  $('lonely').textContent='أنت لحالك… أعط أخوياك رمز الغرفة '+ar(roomCode)+' عشان يدخلون';
   const mine=room.peers().find(p=>p.sameTab);myPeer=mine?mine.peer:'me';
   mode='online';hitClaims=[];doneClaims=new Set();winRes=null;tanks=[];bullets=[];fx=[];mines=[];boxes=[];over=false;ending=false;seenD={};seenB={};seenM={};wMi=0;myTaken=[];winText='';RD={n:0,mon:null,t:2,ph:'inter',total:0};
   const others=room.peers().filter(p=>!p.sameTab&&p.presence&&p.presence.on);const used=new Set(others.map(p=>p.presence.c));let ci=0;while(used.has(ci)&&ci<7)ci++;
