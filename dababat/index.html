@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>دبابات دوّارة</title>
-<meta name="claude:search" content="لعبة دبابات دوّارة بشكل ألعاب الثمانينات والتسعينات، مثل أجهزة صخر والعائلة: بكسلات، شاشة زرقاء، وموسيقى ٨ بت. كل دبابة تدور حول نفسها، لمسة سريعة تطلق قذيفة ترتد من الجدران، والضغط المطوّل يمشّيها. صناديق عشوائية لثلاث ثواني: إطلاق كثيف، سرعة، درع، ألغام. رتب عسكرية من جندي إلى فريق بنقاط خبرة، وأطوار: كل واحد لحاله، فرق، آخر دبابة (منطقة تضيق) وملك التلة. صناديق خشب تنكسر، غرفة انتظار وعد تنازلي، ورسائل سريعة. أونلاين برمز غرفة، وضد الكمبيوتر، وعلى نفس الجهاز.">
+<title>دبدبة — حلبة الدبابات</title>
+<meta name="claude:search" content="دبدبة: لعبة دبابات دوّارة بشكل ألعاب الثمانينات والتسعينات، مثل أجهزة صخر والعائلة: بكسلات، شاشة زرقاء، وموسيقى ٨ بت. كل دبابة تدور حول نفسها، لمسة سريعة تطلق قذيفة ترتد من الجدران، والضغط المطوّل يمشّيها. صناديق عشوائية لثلاث ثواني: إطلاق كثيف، سرعة، درع، ألغام. رتب عسكرية من جندي إلى فريق بنقاط خبرة، وأطوار: كل واحد لحاله، فرق، آخر دبابة (منطقة تضيق) وملك التلة. صناديق خشب تنكسر، غرفة انتظار وعد تنازلي، ورسائل سريعة. أونلاين برمز غرفة، وضد الكمبيوتر، وعلى نفس الجهاز.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="دبابات">
+<meta name="apple-mobile-web-app-title" content="دبدبة">
 <meta name="theme-color" content="#0000a8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800;900&display=swap" rel="stylesheet">
@@ -141,7 +141,7 @@ body[data-step=opts] #optTitle{display:block}
 </style>
 <div class="ov" id="menu">
   <div class="card">
-    <h1 id="ttl">دبابات دوّارة</h1>
+    <h1 id="ttl">دبدبة</h1>
     <p class="sub">رتب عسكرية، آخر دبابة، ملك التلة وصناديق تنكسر<span class="cur">▌</span></p>
     <button id="rankBtn" class="rankBox" aria-label="رتبتي"></button>
     <h2 id="optTitle"></h2>
@@ -832,7 +832,7 @@ function pixelText(c,txt,size,fill,shadow){const x=c.getContext('2d'),w=c.width,
   const id=t2.getImageData(0,0,w,hh),d=id.data;for(let i=0;i<d.length;i+=4){const on=d[i+3]>110;d[i]=d[i+1]=d[i+2]=255;d[i+3]=on?255:0}t2.putImageData(id,0,0);
   const col=(cc)=>{const k=document.createElement('canvas');k.width=w;k.height=hh;const kx=k.getContext('2d');kx.drawImage(tmp,0,0);kx.globalCompositeOperation='source-in';kx.fillStyle=cc;kx.fillRect(0,0,w,hh);return k};
   x.imageSmoothingEnabled=false;x.drawImage(col(shadow),2,2);x.drawImage(col(fill),0,0)}
-function drawTitle(){return;const c=$('ttl'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);pixelText(c,'دبابات دوّارة',23,'#f8d878','#000000');
+function drawTitle(){return;const c=$('ttl'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);pixelText(c,'دبدبة',23,'#f8d878','#000000');
   x.imageSmoothingEnabled=false;x.drawImage(tankSpr[0][0],2,15);x.save();x.translate(c.width-2,15);x.scale(-1,1);x.drawImage(tankSpr[1][0],0,0);x.restore()}
 drawTitle();if(document.fonts&&document.fonts.load)document.fonts.load('700 23px Tajawal').then(drawTitle).catch(()=>{});
 const NOTE=n=>440*2**((n-69)/12);
