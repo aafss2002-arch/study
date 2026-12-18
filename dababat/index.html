@@ -137,7 +137,7 @@ body:not([data-step=opts]) #nickRow{display:none}
 .playNow{display:grid;width:100%;margin-top:10px;min-height:60px;background:var(--y);color:#000;padding:4px 10px;animation:pnP 1.6s ease-in-out infinite}
 .playNow b{font-size:clamp(24px,4.6vw,32px);line-height:1.2}.playNow small{font:600 13.5px/1.4 Tajawal,Tahoma}.playNow:hover b{color:#0000a8}
 @keyframes pnP{50%{box-shadow:6px 6px 0 #000,0 0 0 5px rgba(248,216,120,.35)}}
-.mBot{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px}
+.mBot{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-top:10px}.lbBtn{background:#f8b800;color:#000}
 .msBox{border:3px solid var(--w);background:#000;padding:3px 10px;text-align:start;font:500 13.5px/1.55 Tajawal,Tahoma}.msBox b{color:var(--y)}.msBox .ok{color:#b8f818}
 .howBtn{min-width:120px}
 .tip{margin:8px 0 0;font:600 14px/1.5 Tajawal,Tahoma;color:#a4e4fc;display:flex;gap:6px 8px;align-items:center;justify-content:center;flex-wrap:wrap}.tip button{min-height:36px;min-width:36px;padding:0 10px}
@@ -148,7 +148,14 @@ body:not([data-step=opts]) #nickRow{display:none}
 #tut{position:absolute;top:50px;left:50%;transform:translateX(-50%);z-index:6;width:min(560px,82%);display:flex;gap:10px;align-items:center;background:#000;border:3px solid var(--y);box-shadow:5px 5px 0 #000;padding:6px 12px;font:800 clamp(14px,2.6vw,18px)/1.45 Tajawal,Tahoma;pointer-events:none}
 #tutN{flex:none;background:var(--y);color:#000;padding:0 8px}
 .pulse{outline:5px solid #f8d878!important;outline-offset:5px;animation:pls .8s steps(1) infinite}@keyframes pls{50%{outline-color:transparent}}
-#res .row{pointer-events:auto}#resB button{min-height:44px}
+#res .row{pointer-events:auto}
+#lbList{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px;text-align:start}
+#lbList li{display:grid;grid-template-columns:34px auto 1fr auto;gap:8px;align-items:center;border:2px solid rgba(252,252,252,.3);padding:3px 8px;background:rgba(0,0,0,.25)}
+#lbList li.me{border-color:#b8f818;background:#000}#lbList li.gap{display:block;border:0;background:none;text-align:center;padding:0;opacity:.6}
+#lbList .pos{font:900 18px Tajawal,Tahoma;text-align:center}#lbList li.p1 .pos{color:#f8b800}#lbList li.p2 .pos{color:#d8d8d8}#lbList li.p3 .pos{color:#e0884c}
+#lbList .nm{display:grid;line-height:1.3;min-width:0}#lbList .nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lbList .nm small{font:500 12px Tajawal,Tahoma;opacity:.85}
+#lbList .pt{text-align:center;line-height:1.15}#lbList .pt b{color:var(--y);font-size:17px;display:block}#lbList .pt small{font:500 11px Tajawal,Tahoma}
+#lbList .ins{width:22px;height:29px}#resB button{min-height:44px}
 
 body[data-step=opts] #optTitle{display:block}
 .pw{display:inline-flex;gap:5px;align-items:center;border:2px solid var(--w);padding:0 6px;margin:2px;font-size:12.5px}
@@ -156,7 +163,7 @@ body[data-step=opts] #optTitle{display:block}
 .cur{animation:blink 1s steps(1) infinite;color:var(--y)}
 @media(max-width:560px){.modes,.mBot{grid-template-columns:1fr}.howG{grid-template-columns:1fr 1fr}.mode{min-height:0}}
 @media(max-height:470px){.how,.sub{display:none}.mode{min-height:0;padding:6px}}
-html.rot .modes{grid-template-columns:repeat(3,minmax(0,1fr))}html.rot .mBot{grid-template-columns:1fr auto}html.rot .howG{grid-template-columns:repeat(4,minmax(0,1fr))}
+html.rot .modes{grid-template-columns:repeat(3,minmax(0,1fr))}html.rot .mBot{grid-template-columns:1fr auto auto}html.rot .howG{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:470px) and (orientation:portrait){html.rot .sub{display:none}}
 </style>
 <div class="ov" id="menu">
@@ -172,7 +179,7 @@ html.rot .modes{grid-template-columns:repeat(3,minmax(0,1fr))}html.rot .mBot{gri
         <button class="mode" id="mBots"><b>ضد الكمبيوتر</b><small>اختر الصعوبة والطور</small></button>
         <button class="mode" id="mLocal"><b>نفس الجهاز</b><small>٢ إلى ٤ على جوال واحد</small></button>
       </div>
-      <div class="mBot"><div id="msBox" class="msBox" aria-live="polite"></div><button id="howBtn" class="howBtn">كيف ألعب؟</button></div>
+      <div class="mBot"><div id="msBox" class="msBox" aria-live="polite"></div><button id="howBtn" class="howBtn">كيف ألعب؟</button><button id="lbBtn" class="howBtn lbBtn">الترتيب</button></div>
       <p id="installTip" class="tip hidden"></p>
     </div>
     <div id="onOpts" class="hidden">
@@ -218,6 +225,14 @@ html.rot .modes{grid-template-columns:repeat(3,minmax(0,1fr))}html.rot .mBot{gri
     <h3>الأطوار</h3>
     <ul class="xpr" id="howModes"></ul>
     <div class="row"><button id="howTut" class="go">جرّب التدريب (دقيقة)</button><button id="howBack">رجوع</button></div>
+  </div></div>
+<div class="ov hidden" id="lbOv"><div class="card">
+    <h2 class="lt">ترتيب اللاعبين</h2>
+    <p id="lbSt" class="xpt"></p>
+    <div class="row hidden" id="lbNameRow"><label for="lbNick">اكتب اسمك عشان تدخل الترتيب:</label><input id="lbNick" maxlength="14" autocomplete="nickname" placeholder="مثلاً: أبو فهد"><button id="lbSave" class="go" style="min-width:90px">دخول</button></div>
+    <ol id="lbList"></ol>
+    <p class="xpt" style="opacity:.8">الترتيب حسب نقاط الخبرة • تتحدّث بعد كل مباراة أونلاين أو ضد الكمبيوتر</p>
+    <div class="row"><button id="lbBack" class="go">رجوع</button></div>
   </div></div>
 <div class="ov hidden" id="tutDone"><div class="card">
     <h2 class="lt">ممتاز! أنت جاهز</h2>
@@ -429,7 +444,7 @@ function scoreKill(k,v,vStk){if(!k||k===v||allies(k,v)||ending)return;let p=1,ms
   k.stk=(k.stk||0)+1;if(k.stk===3){p+=1;xp+=15;msg='ثلاثية نار!'+pt('+١')}else if(k.stk===5){p+=2;xp+=25;msg='خماسية! وحش الحلبة'+pt('+٢')}
   if(vStk>=3){p+=1;xp+=10;msg='كسرت سلسلة '+v.name+'!'+pt('+١')}
   if(np)p=0;
-  k.score+=p;if(k===me&&mode!='local'){flash('#00a800');say(`ذبحت <b style="color:#fcfcfc">${esc(v.name)}</b>!`+(p?` +${ar(p)}`:'')+(msg?'<br>'+esc(msg):''),2600,false,'kill');addXP(xp);mission('kills');if(k.stk===3)mission('streak');if(mode=='bots'&&Math.random()<.2)setTimeout(()=>{if(v.ctrl=='bot'&&mode=='bots')chat(v,QM[3])},700)}else if(msg&&mode=='local')shout(k.name+': '+msg);if(k===me)sfx('hit');hud()}
+  k.score+=p;if(k===me&&mode!='local'){flash('#00a800');say(`ذبحت <b style="color:#fcfcfc">${esc(v.name)}</b>!`+(p?` +${ar(p)}`:'')+(msg?'<br>'+esc(msg):''),2600,false,'kill');addXP(xp);mission('kills');if(!TUT)stAdd('k');if(k.stk===3)mission('streak');if(mode=='bots'&&Math.random()<.2)setTimeout(()=>{if(v.ctrl=='bot'&&mode=='bots')chat(v,QM[3])},700)}else if(msg&&mode=='local')shout(k.name+': '+msg);if(k===me)sfx('hit');hud()}
 /* ---------- ranks / xp ---------- */
 function xpMul(){if(TUT)return 0;return mode=='online'?1:mode=='bots'?[.25,.5,1][difficulty]:0}
 function addXP(n,flat){const m=flat?1:xpMul();if(!m||!me)return;const before=rankOf(XP);n*=m;XP+=n;matchXP+=n;try{localStorage.setItem('tank-xp',String(Math.round(XP*100)/100))}catch(e){}const r=rankOf(XP);me.rk=r;if(r>before)promo(r);rankUI()}
@@ -506,7 +521,7 @@ function showResult(res){sfx('win');banner('');const el=$('res'),T=$('resT'),Sx=
   T.textContent=title;T.className=won===false?'lose':'win';Sx.textContent=sub;
   let rows;if(GT=='team'){const sc=[0,0];for(const tk of tanks)sc[tk.team]+=tk.score;rows=[0,1].sort((a,b)=>sc[b]-sc[a]).map(i=>[TEAMN[i],sc[i],me&&me.team===i])}else rows=[...tanks].sort((a,b)=>b.score-a.score).map(tk=>[tk===me?'أنت':tk.name,tk.score,tk===me]);
   Lx.innerHTML=rows.map((r,i)=>`<li class="${r[2]?'me':''}"><span>${ar(i+1)}. ${esc(r[0])}</span><b>${ar(r[1])}</b></li>`).join('');
-  if(me&&mode!='local'){addXP(won?(GT=='team'?40:50):15);mission('matches');if(won)mission('wins');if(mode=='online')mission('online')}
+  if(me&&mode!='local'){addXP(won?(GT=='team'?40:50):15);mission('matches');if(won)mission('wins');if(mode=='online')mission('online');stAdd('m');if(won)stAdd('w');lbPush()}
   {const x=xpLine();$('resX').innerHTML=mode=='local'?'':`<b style="color:#b8f818">+${ar(Math.round(matchXP))} خبرة</b>${badge(x.r)}<span>${RANKS[x.r][0]}</span>${x.bar}`+(RANKS[x.r+1]?`<small style="flex-basis:100%">باقي لك ${ar(Math.ceil(RANKS[x.r+1][1]-XP))} خبرة وتصير ${RANKS[x.r+1][0]}</small>`:'')+(MS?`<small style="flex-basis:100%;color:#a4e4fc">مهام اليوم: ${ar(msDone())}/٣</small>`:'')}
   $('resN').textContent=mode=='online'?'بعدها ترجعون لغرفة الانتظار…':'المباراة الجاية تبدأ بعد ٦ ثواني…';$('rAgain').classList.toggle('hidden',mode=='online');
   el.classList.remove('hidden');if(won===false)sfx('dead')}
@@ -964,6 +979,34 @@ $('rAgain').onclick=()=>{if(mode&&mode!='online'&&ending){clearTimeout(nextT);ne
   const bindX=()=>{const x=$('tipX');if(x)x.onclick=()=>{tip.classList.add('hidden');try{localStorage.setItem('tank-tipx','1')}catch(_){}}};
   if(site&&ios&&!sa&&!off){tip.innerHTML='للعب بشاشة كاملة مثل التطبيق: اضغط زر المشاركة <svg width="16" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V2M4 6l4-4 4 4M3 9H1v10h14V9h-2"/></svg> ثم «إضافة إلى الشاشة الرئيسية» <button id="tipX" aria-label="إخفاء">×</button>';tip.classList.remove('hidden');bindX()}
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(off||!site)return;tip.innerHTML='<button id="tipI" class="go">ثبّت اللعبة على جوالك</button><button id="tipX" aria-label="إخفاء">×</button>';tip.classList.remove('hidden');$('tipI').onclick=()=>{e.prompt();tip.classList.add('hidden')};bindX()})})();
+/* ---------- global leaderboard (retained MQTT) ---------- */
+const LBT='dbbt-lb-v1/p/',PIDRE=/^[a-z0-9]{8,16}$/;
+let PID='';try{PID=localStorage.getItem('tank-pid')||''}catch(e){}if(!PIDRE.test(PID)){PID='u'+Math.random().toString(36).slice(2,12);try{localStorage.setItem('tank-pid',PID)}catch(e){}}
+let ST={k:0,w:0,m:0};try{Object.assign(ST,JSON.parse(localStorage.getItem('tank-st')||'{}'))}catch(e){}
+function stAdd(k){ST[k]=(ST[k]|0)+1;try{localStorage.setItem('tank-st',JSON.stringify(ST))}catch(e){}}
+const lbMine=()=>JSON.stringify({n:(nick||'').slice(0,14),x:Math.floor(XP),k:ST.k|0,w:ST.w|0,m:ST.m|0});
+let lbC=null,lbRows=new Map(),lbOpen=false,lbDirty=false,lbTimer=0;
+function lbConnect(url){return new Promise(res=>{if(!window.mqtt){res(null);return}let done=false,c;try{c=window.mqtt.connect(url,{clientId:'L'+PID+Math.random().toString(36).slice(2,6),clean:true,connectTimeout:6000,reconnectPeriod:0,keepalive:30})}catch(e){res(null);return}
+  const to=setTimeout(()=>{if(!done){done=true;try{c.end(true)}catch(e){}res(null)}},7000);c.on('connect',()=>{if(done)return;done=true;clearTimeout(to);res(c)});c.on('error',()=>{})})}
+function lbPush(){if(!window.mqtt||!nick)return;const msg=lbMine();(window.__BROKERS||BROKERS).forEach(async url=>{const c=await lbConnect(url);if(!c)return;c.publish(LBT+PID,msg,{qos:1,retain:true},()=>setTimeout(()=>{try{c.end()}catch(e){}},400))})}
+function lbAdd(pid,s){if(!PIDRE.test(pid)||!s||typeof s.n!=='string'||!s.n.trim())return;lbRows.set(pid,{n:s.n.trim().slice(0,14),x:Math.max(0,Math.min(500000,Math.floor(+s.x||0))),k:Math.max(0,Math.min(1e6,+s.k|0)),w:Math.max(0,Math.min(1e6,+s.w|0))});lbDirty=true}
+function lbRender(){lbDirty=false;if(nick)lbAdd(PID,JSON.parse(lbMine()));const rows=[...lbRows.entries()].sort((a,b)=>b[1].x-a[1].x||b[1].w-a[1].w);const myI=rows.findIndex(r=>r[0]===PID);
+  const li=([pid,r],i)=>{const rk=rankOf(r.x);return `<li class="${pid===PID?'me ':''}${i<3?'p'+(i+1):''}"><span class="pos">${ar(i+1)}</span>${badge(rk)}<span class="nm"><b>${esc(r.n)}${pid===PID?' (أنت)':''}</b><small>${RANKS[rk][0]} • ${ar(r.k)} ذبحة • ${ar(r.w)} فوز</small></span><span class="pt"><b>${ar(r.x)}</b><small>نقطة</small></span></li>`};
+  let html=rows.slice(0,50).map(li).join('');if(myI>=50)html+='<li class="gap">⋮</li>'+li(rows[myI],myI);
+  $('lbList').innerHTML=html||'<li class="gap">ما فيه أحد في الترتيب للحين. العب مباراة وكن أول واحد!</li>';
+  $('lbSt').textContent=(lbC?'':'جاري التحميل… ')+ar(rows.length)+' لاعب في الترتيب'+(myI>=0?' • ترتيبك: '+ar(myI+1):'')}
+async function lbShow(){initAudio();$('menu').classList.add('hidden');$('lbOv').classList.remove('hidden');$('lbBack').focus({preventScroll:true});lbOpen=true;lbRows=new Map();
+  $('lbNameRow').classList.toggle('hidden',!!nick);$('lbList').innerHTML='';
+  if(!window.mqtt){$('lbSt').textContent='الترتيب العام يشتغل في تطبيق الجوال ورابط اللعبة';return}
+  $('lbSt').textContent='جاري تحميل الترتيب…';
+  let c=null;for(const url of(window.__BROKERS||BROKERS)){c=await lbConnect(url);if(!lbOpen){c&&c.end(true);return}if(c)break}
+  if(!c){$('lbSt').textContent='ما قدرت أتصل بالسيرفر. تأكد إن الإنترنت شغّال وجرّب مرة ثانية';return}
+  lbC=c;c.on('message',(topic,msg)=>{if(!topic.startsWith(LBT)||msg.length>400)return;let s;try{s=JSON.parse(msg.toString())}catch(e){return}lbAdd(topic.slice(LBT.length),s)});
+  c.subscribe(LBT+'+');if(nick)c.publish(LBT+PID,lbMine(),{qos:1,retain:true});lbRender();clearInterval(lbTimer);lbTimer=setInterval(()=>{if(lbDirty)lbRender()},400)}
+function lbHide(){lbOpen=false;clearInterval(lbTimer);if(lbC){try{lbC.end(true)}catch(e){}lbC=null}$('lbOv').classList.add('hidden');$('menu').classList.remove('hidden')}
+$('lbBtn').onclick=lbShow;
+setTimeout(lbPush,2500);{let nT=0;$('nick').addEventListener('input',()=>{clearTimeout(nT);nT=setTimeout(lbPush,2500)})}$('lbBack').onclick=lbHide;
+$('lbSave').onclick=()=>{const v=$('lbNick').value.trim().slice(0,14);if(!v){$('lbNick').focus();return}nick=v;$('nick').value=v;try{localStorage.setItem('tank-nick',v)}catch(e){}$('lbNameRow').classList.add('hidden');if(lbC)lbC.publish(LBT+PID,lbMine(),{qos:1,retain:true});lbPush();lbRender()};
 msLoad();msUI();pnUI();
 $('btnExit').onclick=()=>{if(mode=='online'&&room){room.presence({on:0,b:[],w:null}).catch(()=>{});const r=room;setTimeout(()=>r.leave&&r.leave().catch(()=>{}),250);room=null}
   TUT=null;paused=false;$('tut').classList.add('hidden');$('bFire').classList.remove('pulse');$('bMove').classList.remove('pulse');$('howOv').classList.add('hidden');$('tutDone').classList.add('hidden');
