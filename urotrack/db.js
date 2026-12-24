@@ -18,7 +18,7 @@ const DB = (() => {
   const key = async (pw, salt, it) => crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: it, hash: 'SHA-256' }, await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
   api.dump = async withFiles => { const o = { app: 'UroTrack', v: 1, at: new Date().toISOString(), records: await api.all(), kv: {}, files: {} };
     for (const k of ['profile', 'plan', 'questions', 'settings', 'setups']) { const v = await api.get(k); if (v !== undefined) o.kv[k] = v; }
-    if (withFiles) for (const k of await api.fileKeys()) o.files[k] = pack(await api.file(k)); return o; };
+    if (withFiles) for (const k of await api.fileKeys()) if (!String(k).startsWith('orig:')) o.files[k] = pack(await api.file(k)); return o; };
   api.encrypt = async (obj, pw) => { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), it = 600000;
     const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await key(pw, salt, it), new TextEncoder().encode(JSON.stringify(obj)));
     return new Blob([JSON.stringify({ app: 'UroTrack', enc: 'AES-256-GCM', kdf: 'PBKDF2-SHA256', it, salt: b64(salt), iv: b64(iv) }) + '\n', ct]); };

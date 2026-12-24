@@ -2,7 +2,7 @@
    المدخل: إطارات رمادية بعرض ~960 بكسل مع زمن كل إطار. لا يقيس حجمًا ولا مل/ثانية. */
 (function (root) {
 'use strict';
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 const P = {            // المعاملات كلها هنا ليسهل مراجعتها
   colStep: 4,          // بكسل بين كل عمودين على مسار التيار
   half: 2,             // نصف عرض نافذة التيار
@@ -203,13 +203,13 @@ function summarize(rows, g, audio) {
       branchTime: bf.reduce((s, r) => s + r[1] - r[0], 0), sprayTime: sp.reduce((s, r) => s + r[1] - r[0], 0) };
   } else { out.metrics = null; out.warnings.push('no_stream'); }
   if (out.cutStart) out.warnings.push('cut_start'); if (out.cutEnd) out.warnings.push('cut_end');
-  if (step > .06) out.warnings.push('low_fps'); if (maxDt > .25) out.warnings.push('dropped');
+  if (step > .15) out.warnings.push('too_few'); else if (step > .075) out.warnings.push('low_fps'); if (maxDt > .25) out.warnings.push('dropped');
   const inl = med(rows.map(r => r.inl)), shifts = rows.map(r => r.shift); out.camera = { inliers: inl, shiftMax: q(shifts, .98) };
   out.camera.shake = q(rows.slice(1).map((r, i) => Math.hypot(r.M[2] - rows[i].M[2], r.M[5] - rows[i].M[5])), .9);
   if (out.unknown > .35) out.warnings.push('unstable'); else if (out.unknown > .12) out.warnings.push('partly_blind'); if (out.camera.shake > 5) out.warnings.push('shaky');
   const er = F.filter((f, i) => on[i]).map(f => f.energy); out.contrast = med(er); if (out.contrast < P.absThr * 2) out.warnings.push('low_contrast');
   if (audio && audio.env.length && out.metrics) { out.audio = audioCheck(audio, out); if (out.audio.reliable && Math.abs(out.audio.end - out.end) > 1) out.warnings.push('audio_mismatch'); }
-  const hard = ['no_stream', 'unstable', 'low_fps'], softN = out.warnings.filter(w => ['dropped', 'partly_blind', 'low_contrast', 'audio_mismatch'].includes(w)).length;
+  const hard = ['no_stream', 'unstable', 'too_few'], softN = out.warnings.filter(w => ['dropped', 'low_fps', 'partly_blind', 'low_contrast', 'audio_mismatch'].includes(w)).length;
   out.quality = out.warnings.some(w => hard.includes(w)) ? 'reject' : softN >= 2 ? 'low' : softN || out.cutStart || out.cutEnd ? 'medium' : 'good';
     // السلاسل الزمنية ومسار التيار للعرض
   out.series = { t, solid: solid.map(v => Math.round(v * 100)), coh: (out.coh || solid).map(v => Math.round(v * 100)), reach: reach.map(v => Math.round(v)), lw: F.map(f => f.lw ? 1 : 0), width: smooth(F.map(f => isFinite(f.width) ? f.width : 0), 2).map(v => +v.toFixed(1)), energy: F.map(f => +f.energy.toFixed(2)), unk: F.map(f => f.unk ? 1 : 0) };
