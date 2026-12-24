@@ -2,7 +2,7 @@
    المدخل: إطارات رمادية بعرض ~960 بكسل مع زمن كل إطار. لا يقيس حجمًا ولا مل/ثانية. */
 (function (root) {
 'use strict';
-const VERSION = '1.2.1';
+const VERSION = '1.3.0';
 const P = {            // المعاملات كلها هنا ليسهل مراجعتها
   colStep: 4,          // بكسل بين كل عمودين على مسار التيار
   half: 2,             // نصف عرض نافذة التيار
@@ -242,7 +242,7 @@ const toGray = (d, n) => { const o = new Uint8Array(n); for (let i = 0, j = 0; i
 function autoCalibrate(cv, frames, w, h) { // frames: [{rgba:[a,b]}]
   const full = [2, 2, w - 4, h - 4], C = [], W = frames.map(f => findWater(cv, f.rgba[0], w, h)), sz = W.filter(Boolean).map(b => Math.max(b[2], b[3])), ms = med(sz);
   frames.forEach((f, i) => { const G = f.rgba.map(d => toGray(d, w * h)), wt = W[i] && Math.max(W[i][2], W[i][3]) > .7 * ms ? W[i] : null; f.gray = G[0]; f.water = wt;
-    for (const en of ['right', 'bottom']) { const a = new Analyzer(cv, { w, h, roi: full, water: wt, entry: en }); a.push(G[0], 0); a.push(G[1], .033); const r = a.rows[0]; if (r && r.ok) { let b = null, s = -1, sum = 0, miss = 0, last = 0; // أطول امتداد متصل على المسار
+    for (const en of ['right', 'bottom']) { const a = new Analyzer(cv, { w, h, roi: full, water: wt, entry: en }); a.push(G[0], 0); a.push(G[1], .033); const r = a.rows[0]; if (r && r.ok) { f.move = Math.hypot(app(a.M, w / 2, h / 2)[0] - app(a.M0 || ID, w / 2, h / 2)[0], app(a.M, w / 2, h / 2)[1] - app(a.M0 || ID, w / 2, h / 2)[1]); let b = null, s = -1, sum = 0, miss = 0, last = 0; // أطول امتداد متصل على المسار
         for (let k = 0; k <= a.N; k++) { const on = k < a.N && r.con[k] > P.absThr * 1.3, wat = k < a.N && r.wat[k]; if (on || wat) { if (s < 0) { if (wat) continue; s = k; sum = 0; } if (!wat) { sum += Math.min(8, r.con[k]); last = k; } miss = 0; } else if (s >= 0 && (++miss > 5 || k === a.N)) { if (!b || sum > b.sum) b = { s, e: last, sum }; s = -1; miss = 0; } }
         if (b && (b.e - b.s) * P.colStep > Math.min(w, h) * .14) { const pt = k => { const [x, y] = unorient(a.W - k * P.colStep - 2, r.ys[k], a.W, a.H, en); return [x + a.roi[0], y + a.roi[1]]; }; C.push({ i, en, sum: b.sum, p: pt(b.s), q: pt(b.e), ys: Array.from(r.ys.slice(b.s, b.e + 1)) }); } } a.dispose(); } });
   // الحدة: لا نختار إطارًا مموهًا مرجعًا
@@ -256,8 +256,8 @@ function autoCalibrate(cv, frames, w, h) { // frames: [{rgba:[a,b]}]
   if (!c) return { ok: false, idx: Math.max(0, wi), roi: [w * .12, h * .12, w * .76, h * .76].map(Math.round), water: wi >= 0 ? W[wi] : null, entry: 'right' };
   const wt = frames[c.i].water, { src, dst } = c;
   let b; const hz = entry === 'right' || entry === 'left'; if (wt) { const [cx, cy] = ctr(wt), s = Math.max(wt[2], wt[3]), L = 2.6 * s, V = 1.5 * s; b = hz ? [cx - L, cy - V, cx + L, cy + V] : [cx - V, cy - L, cx + V, cy + L]; } else { const L = Math.hypot(src[0] - dst[0], src[1] - dst[1]), m = Math.max(60, .3 * L), x = [Math.min(src[0], dst[0]), Math.max(src[0], dst[0])], y = [Math.min(src[1], dst[1]), Math.max(src[1], dst[1])]; b = hz ? [x[0] - (entry === 'right' ? .3 * L : 0), y[0] - m, x[1] + (entry === 'left' ? .3 * L : 0), y[1] + m] : [x[0] - m, y[0] - (entry === 'bottom' ? .3 * L : 0), x[1] + m, y[1] + (entry === 'top' ? .3 * L : 0)]; }
-  const kind = wt ? 'water' : 'path', u = b;
-  const x0 = Math.max(0, u[0]), y0 = Math.max(0, u[1]), x1 = Math.min(w, u[2]), y1 = Math.min(h, u[3]); return { ok: true, idx: c.i, roi: [x0, y0, x1 - x0, y1 - y0].map(Math.round), water: wt, entry, kind, score: +c.sum.toFixed(0) }; }
+  const kind = wt ? 'water' : 'path', u = b, seen = [...new Set(C.filter(x => x.entry === entry && x.sum > .2 * c.sum).map(x => x.i))].sort((p, q) => p - q), mv = frames.map(f => f.move).filter(Number.isFinite), motion = mv.length ? q(mv, .75) : 99;
+  const x0 = Math.max(0, u[0]), y0 = Math.max(0, u[1]), x1 = Math.min(w, u[2]), y1 = Math.min(h, u[3]); return { ok: true, idx: c.i, roi: [x0, y0, x1 - x0, y1 - y0].map(Math.round), water: wt, entry, kind, seen, motion: +motion.toFixed(2), score: +c.sum.toFixed(0) }; }
 const API = { VERSION, P, Analyzer, summarize, audioEnvelope, autoCalibrate, toGray, med, q };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.UTEngine = API;
 })(typeof self !== 'undefined' ? self : globalThis);
