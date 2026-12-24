@@ -1,3 +1,4 @@
 OpenCV.js — Apache License 2.0 — https://opencv.org/license/
 Lucide icons — ISC License — https://lucide.dev/license
 IBM Plex Sans Arabic — SIL Open Font License 1.1
+Mediabunny — Mozilla Public License 2.0 — https://github.com/Vanilagy/mediabunny
